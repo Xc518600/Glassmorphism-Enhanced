@@ -551,10 +551,10 @@ function hasRegion(region: string | null | undefined): boolean {
           </div>
         </section>
 
-        <!-- 三网质量：历史分条来自实际 Ping 记录，标签由平均延迟和丢包率计算 -->
+        <!-- 三网延迟：历史分条来自实际 Ping 记录，标签由平均延迟和丢包率计算 -->
         <section class="flex flex-col gap-1 rounded-lg bg-slate-500/5 p-1.5" data-network-quality>
           <div class="flex items-center justify-between text-[11px] text-muted-foreground">
-            <span>三网质量</span><span class="text-[10px]">{{ isTransit ? '中转估算' : 'Ping 记录' }}</span>
+            <span>三网延迟</span><span class="text-[10px]">{{ isTransit ? '中转估算' : 'Ping 记录' }}</span>
           </div>
           <div v-for="carrier in carrierDisplays" :key="`${carrier.key}-quality`" class="grid min-h-7 grid-cols-[40px_minmax(0,1fr)_38px_34px] items-center gap-1.5 py-1 text-[10px]">
             <span class="flex items-center gap-1 text-muted-foreground"><span class="size-1.5 rounded-full" :class="carrier.dotClass" />{{ carrier.label }}</span>

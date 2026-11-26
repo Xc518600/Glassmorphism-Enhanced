@@ -1,3 +1,7 @@
+## 1.2.1 — Rename "三网质量" to "三网延迟"
+
+- Node card section header for the per-carrier ping history strip renamed; no logic changes.
+
 ## 1.2.0 — NxTrace carrier endpoint targets
 
 - Replace the three per-carrier speed-test gateway IPs (219.141.140.10 / 202.106.195.68 / 221.179.155.161) with NxTrace Shanghai carrier endpoints: `ipv4.sha-4809.endpoint.nxtrace.org` (telecom), `ipv4.sha-9929.endpoint.nxtrace.org` (unicom), `ipv4.sha-58807.endpoint.nxtrace.org` (mobile), resolved to an IP at probe time for parser compatibility.
