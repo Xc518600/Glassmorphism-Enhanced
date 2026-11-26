@@ -382,15 +382,19 @@ command -v timeout >/dev/null 2>&1 || { echo ROUTE_PROBE_ERROR:missing_timeout; 
 A=''; timeout -k 1 3 traceroute --help 2>&1 | grep -q -- '-A' && A='-A'
 probe() {
   echo "ROUTE_PROBE_CARRIER:$1"
-  # ICMP first; domestic speed-test points usually filter UDP probes.
-  echo "ROUTE_ATTEMPT:icmp:$2"
-  out=$(timeout -k 2 40 traceroute -I $A -n -q 2 -w 2 -m 24 "$2" 2>&1)
+  # Resolve NxTrace carrier endpoint to an IP: the parser's attempt regex
+  # expects a dotted-quad target, and tracing by IP avoids per-node DNS variance.
+  ip=$(getent hosts "$2" 2>/dev/null | awk '{print $1; exit}' | grep -E '^[0-9.]+$')
+  [ -n "$ip" ] || ip="$2"
+  # ICMP first; domestic carrier points usually filter UDP probes.
+  echo "ROUTE_ATTEMPT:icmp:$ip"
+  out=$(timeout -k 2 40 traceroute -I $A -n -q 2 -w 2 -m 24 "$ip" 2>&1)
   rc=$?
   printf '%s\n' "$out"
   echo "ROUTE_EXIT:$rc"
   if [ "$rc" -ne 0 ] && [ -n "$A" ]; then
-    echo "ROUTE_ATTEMPT:icmp_plain:$2"
-    out=$(timeout -k 2 34 traceroute -I -n -q 2 -w 2 -m 24 "$2" 2>&1)
+    echo "ROUTE_ATTEMPT:icmp_plain:$ip"
+    out=$(timeout -k 2 34 traceroute -I -n -q 2 -w 2 -m 24 "$ip" 2>&1)
     rc=$?
     printf '%s\n' "$out"
     echo "ROUTE_EXIT:$rc"
@@ -399,14 +403,17 @@ probe() {
   # only helps when the first was nearly empty, and disagreement clears labels.
   valid=$(printf '%s' "$out" | grep -cE '^[[:space:]]*[0-9]+[[:space:]]+[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+')
   if [ "\${valid:-0}" -lt 3 ]; then
-    echo "ROUTE_ATTEMPT:udp:$2"
-    timeout -k 2 40 traceroute $A -n -q 2 -w 2 -m 24 "$2" 2>&1
+    echo "ROUTE_ATTEMPT:udp:$ip"
+    timeout -k 2 40 traceroute $A -n -q 2 -w 2 -m 24 "$ip" 2>&1
     echo "ROUTE_EXIT:$?"
   fi
 }
-probe telecom 219.141.140.10
-probe unicom 202.106.195.68
-probe mobile 221.179.155.161
+# NxTrace Shanghai carrier endpoints (premium line landings). The path still
+# reveals ordinary-backbone hops (AS4134/4837/9808), so classification stays
+# correct for non-premium lines too.
+probe telecom ipv4.sha-4809.endpoint.nxtrace.org
+probe unicom ipv4.sha-9929.endpoint.nxtrace.org
+probe mobile ipv4.sha-58807.endpoint.nxtrace.org
 exit 0
 `
 // Installation is a separate opt-in task with its own bound, never part of a probe.

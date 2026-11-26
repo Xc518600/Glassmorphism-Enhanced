@@ -1,3 +1,10 @@
+## 1.2.0 — NxTrace carrier endpoint targets
+
+- Replace the three per-carrier speed-test gateway IPs (219.141.140.10 / 202.106.195.68 / 221.179.155.161) with NxTrace Shanghai carrier endpoints: `ipv4.sha-4809.endpoint.nxtrace.org` (telecom), `ipv4.sha-9929.endpoint.nxtrace.org` (unicom), `ipv4.sha-58807.endpoint.nxtrace.org` (mobile), resolved to an IP at probe time for parser compatibility.
+- Endpoint targets are real carrier landings, so paths now carry full backbone evidence; classification logic (NAMES/CARRIER_ASNS/prefix table) is unchanged and still reads ordinary-backbone hops (AS4134/4837/9808) correctly.
+- `komari-autoprobe` companion script `command.mjs` updated with the same targets plus an optional nexttrace engine (used when installed, traceroute otherwise).
+- No collector, persistence or rendering changes.
+
 ## 1.1.9 — Plugin-first route probe
 
 - Add `fetchPluginRouteProbeResults()`: read `/api/plugin/route-autoprobe/snapshot` and merge each node's carriers into the display map, so server-side cron results reach the card without a signed-in browser.
