@@ -556,15 +556,15 @@ function hasRegion(region: string | null | undefined): boolean {
           <div class="flex items-center justify-between text-[11px] text-muted-foreground">
             <span>三网延迟</span><span class="text-[10px]">{{ isTransit ? '中转估算' : 'Ping 记录' }}</span>
           </div>
-          <div v-for="carrier in carrierDisplays" :key="`${carrier.key}-quality`" class="grid min-h-7 grid-cols-[40px_minmax(0,1fr)_38px_34px] items-center gap-1.5 py-1 text-[10px]">
+          <div v-for="carrier in carrierDisplays" :key="`${carrier.key}-quality`" class="grid min-h-7 grid-cols-[40px_minmax(0,1fr)_40px_44px] items-center gap-1.5 py-1 text-[10px]">
             <span class="flex items-center gap-1 text-muted-foreground"><span class="size-1.5 rounded-full" :class="carrier.dotClass" />{{ carrier.label }}</span>
             <div class="grid h-2 min-w-0 items-stretch gap-px" :style="{ gridTemplateColumns: `repeat(${carrier.latencyBars.length}, minmax(0, 1fr))` }">
               <DataTooltip v-for="bar in carrier.latencyBars" :key="bar.key" placement="top" :content="bar.tooltip" class="h-full w-full">
                 <span class="block h-full w-full rounded-[1px]" :class="bar.className" />
               </DataTooltip>
             </div>
-            <span class="text-right tabular-nums">{{ carrier.lossDisplay }}</span>
-            <span class="text-right tabular-nums" :class="carrierQuality(carrier).className">{{ carrier.latencyDisplay }}</span>
+            <span class="whitespace-nowrap text-right tabular-nums">{{ carrier.lossDisplay }}</span>
+            <span class="whitespace-nowrap text-right tabular-nums" :class="carrierQuality(carrier).className">{{ carrier.latencyDisplay }}</span>
           </div>
         </section>
 
